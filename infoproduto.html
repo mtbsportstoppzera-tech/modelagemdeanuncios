@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 AdSpy Pro Raiz - O Método Que Transforma Anúncios em Dinheiro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            --secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --text-primary: #2c3e50;
+            --text-light: #ecf0f1;
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.1);
+            --shadow-xl: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Hero Section */
+        .hero-section {
+            background: var(--primary-gradient);
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .ebook-cover {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            position: relative;
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .ebook-cover:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .ebook-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .ebook-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+        }
+
+        .ebook-author {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+
+        /* Chapter Sections */
+        .chapter-section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .chapter-section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .chapter-header {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30px, 30px);
+        }
+
+        .chapter-number {
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-content {
+            padding: 2.5rem;
+        }
+
+        /* Alert Boxes */
+        .alert-box {
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background: currentColor;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-left-color: #f39c12;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #a8e6cf);
+            border-left-color: #27ae60;
+            color: #155724;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #d1ecf1, #81ecec);
+            border-left-color: #3498db;
+            color: #0c5460;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da, #ff7675);
+            border-left-color: #e74c3c;
+            color: #721c24;
+        }
+
+        /* Feature Boxes */
+        .feature-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            border-color: #4ECDC4;
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* Step Numbers */
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--success-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Lists */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .check-list li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .check-list li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: #27ae60;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .x-icon {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .lead-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* CTA Buttons */
+        .cta-button {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .cta-button-large {
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress {
+            height: 30px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            background: var(--success-gradient);
+            border-radius: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 1s ease;
+        }
+
+        /* Quote Boxes */
+        .quote-box {
+            background: var(--warning-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            position: relative;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 4rem 0;
+            margin-top: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,32L48,37.3C96,43,192,53,288,80C384,107,480,149,576,154.7C672,160,768,128,864,112C960,96,1056,96,1152,106.7C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat top;
+            background-size: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ebook-title {
+                font-size: 2rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.4rem;
+            }
+            
+            .chapter-number {
+                font-size: 2rem;
+            }
+            
+            .hero-section {
+                padding: 2rem 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="ebook-cover">
+                        <div class="chapter-number">01</div>
+                        <h1 class="ebook-title">📖 ADSPY PRO RAIZ</h1>
+                        <h2 class="ebook-subtitle">O Método Simples Para Descobrir Anúncios Que Já Estão Vendendo e Transformar Isso em Dinheiro 💰</h2>
+                        <p class="mb-4">
+                            <span class="badge bg-success me-2">🔥 MÉTODO COMPROVADO</span>
+                            <span class="badge bg-warning">⚡ RESULTADOS RÁPIDOS</span>
+                            <span class="badge bg-info">🎯 PASSO A PASSO</span>
+                        </p>
+                        <p class="lead-text">
+                            "O segredo não é inventar... é copiar o que já funciona!" 🤫
+                        </p>
+                        <div class="ebook-author">por [Seu Nome]</div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="animate-bounce">
+                        <img src="https://picsum.photos/seed/moneyads/400/300" alt="AdSpy Pro Raiz" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                    <div class="mt-4">
+                        <a href="#start" class="cta-button cta-button-large">
+                            🚀 COMEÇAR AGORA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="start">
+        <!-- Chapter 1 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">02</div>
+                <h2 class="chapter-title">🚨 ATENÇÃO: ISSO PODE MUDAR TUDO</h2>
+                <p class="chapter-subtitle">A verdade que ninguém te conta sobre afiliados...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Você está <span class="highlight">perdendo dinheiro agora mesmo</span>! 💸
+                </p>
+                
+                <p>Enquanto lê isso, outros afiliados estão faturando R$500, R$1.000, R$5.000+ por dia...</p>
+
+                <p>E eles <strong>NÃO</strong> são mais inteligentes que você. 🤔</p>
+                <p>Eles <strong>NÃO</strong> têm produtos melhores. 📦</p>
+                <p>Eles <strong>NÃO</strong> têm mais experiência. 🎓</p>
+
+                <div class="alert-box alert-danger">
+                    <h4>🔥 ELES SÓ SABEM UM SEGREDO QUE VOCÊ NÃO SABE!</h4>
+                    <p>Eles não tentam adivinhar o que vender. <strong>ELES COPIAM O QUE JÁ VENDE!</strong> 🎯</p>
+                </div>
+
+                <p>Enquanto você quebra a cabeça criando "seu produto perfeito", eles estão indo para o banco com anúncios que outros já testaram e validados. 🏦</p>
+
+                <p>Enquanto você gasta R$500 testando uma copy "criativa", eles investem R$50 em um anúncio que já tem ROI comprovado. 💡</p>
+
+                <blockquote class="quote-box">
+                    Onde está o erro? Na mentalidade. Você acha que precisa "inovar". A verdade é que você precisa IMITAR!
+                </blockquote>
+
+                <p>E imitar não é vergonha. <strong>Imitar é inteligência.</strong> 🧠✨</p>
+            </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">03</div>
+                <h2 class="chapter-title">🔥 A VERDADE QUE NINGUÉM CONTA</h2>
+                <p class="chapter-subtitle">Por que 95% dos afiliados falham...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Os gurus te vendem o sonho de "criar seu produto digital e viver de renda" 🏖️
+                </p>
+
+                <p>Mas não te contam que <span class="gradient-text">95% desses produtos vendem ZERO</span>! 😱</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">FALHAM</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5%</div>
+                        <div class="stat-label">LUCRAM</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">R$500</div>
+                        <div class="stat-label">INVESTIDO MÉDIO</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">R$0</div>
+                        <div class="stat-label">RETORNO MÉDIO</div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <h4>🤯 POR QUÊ?</h4>
+                    <p>Porque a maioria dos criadores está jogando dinheiro fora tentando adivinhar o mercado!</p>
+                </div>
+
+                <p>Eles criam o produto <strong>DEPOIS</strong> de validar o mercado. ❌</p>
+                <p>Os profissionais fazem o contrário. ✅</p>
+
+                <div class="feature-box">
+                    <div class="d-flex align-items-center">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h5>🔍 ELES VALIDAM O MERCADO ANTES DE CRIAR!</h5>
+                            <p>E como eles fazem isso? <strong>Espionando anúncios que já estão vendendo!</strong> 🕵️</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p>Sim, é isso mesmo! Eles passam horas diárias no Facebook, Instagram, TikTok... procurando anúncios que:</p>
+
+                <ul class="check-list">
+                    <li><i class="fas fa-check-circle check-icon"></i> Estão há semanas ou meses no ar ⏰</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Têm centenas de comentários 💬</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Se repetem com pequenas variações 🔄</li>
+                </ul>
+
+                <p>Eles COLETAM esses anúncios. Analisam as copies. Extraem as fórmulas. E recriam para seus próprios produtos.</p>
+
+                <div class="alert-box alert-success">
+                    <h4>✅ SEM ARRISCAR. SEM PERDER DINHEIRO. SEM CHUTAR!</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">04</div>
+                <h2 class="chapter-title">📊 O SEGREDO DOS 5+ DIGITOS</h2>
+                <p class="chapter-subtitle">Como os grandes realmente faturam...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Pare de tentar ser criativo. Comece a ser inteligente! 🧠
+                </p>
+
+                <p>Os maiores afiliados do Brasil têm uma coisa em comum:</p>
+                
+                <div class="alert-box alert-info">
+                    <h4>📚 ELES TÊM UMA BIBLIOTECA DE ANÚNCIOS VENCEDORES!</h4>
+                </div>
+
+                <p>Pegue o [Nome do Grande Afiliado]. Ele tem uma pasta no computador com <span class="highlight">500+ anúncios</span>! 📁</p>
+
+                <p>Anúncios de saúde, beleza, dinheiro, relacionamento... Todos coletados, analisados e categorizados.</p>
+
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 80%">80% DE CHANCE DE SUCESSO</div>
+                    </div>
+                </div>
+
+                <p>Quando ele quer lançar um produto, ele não "cria". Ele consulta sua biblioteca. Procura anúncios similares. Pega as headlines que funcionaram. Usa as estruturas que converteram. Adapta para seu produto.</p>
+
+                <p>E já começa com <strong>80% de chance de sucesso</strong>. 🎯</p>
+
+                <p>Enquanto você cria do zero (20% de chance). 😅</p>
+
+                <blockquote class="quote-box">
+                    Ele está jogando no fácil. Você está jogando no difícil!
+                </blockquote>
+
+                <p>Sabe a diferença entre quem ganha R$1.000 por mês e R$30.000 por mês?</p>
+                
+                <div class="alert-box alert-warning">
+                    <h4>🤔 O segundo não é mais esperto. Ele só tem mais modelos para copiar!</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">05</div>
+                <h2 class="chapter-title">🔍 ONDE ENCONTRAR OURO</h2>
+                <p class="chapter-subtitle">O lugar secreto que ninguém usa direito...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Ok, já entendi. Preciso espionar anúncios. Mas ONDE? 🤔
+                </p>
+
+                <p>A resposta é mais simples que você imagina:</p>
+                
+                <div class="alert-box alert-success">
+                    <h3>🎯 FACEBOOK ADS LIBRARY</h3>
+                    <p>SIM, SÓ ISSO! 🤯</p>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4>✅ O QUE PROCURAR:</h4>
+                        <ul class="check-list">
+                            <li><i class="fas fa-clock check-icon"></i> <strong>TEMPO ATIVO:</strong> 7+ dias = OURO</li>
+                            <li><i class="fas fa-clock check-icon"></i> 15+ dias = PRATA</li>
+                            <li><i class="fas fa-clock check-icon"></i> 30+ dias = DIAMANTE 💎</li>
+                            <li><i class="fas fa-redo check-icon"></i> <strong>REPETIÇÃO:</strong> Se repete = VENDE</li>
+                            <li><i class="fas fa-comment check-icon"></i> <strong>COMENTÁRIOS:</strong> 50+ = BOM, 100+ = EXCELENTE</li>
+                            <li><i class="fas fa-image check-icon"></i> <strong>TIPO:</strong> Vídeo, imagem, carrossel?</li>
+                            <li><i class="fas fa-file-alt check-icon"></i> <strong>COPY:</strong> Copie TUDO!</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h4>📋 COMO COLETAR:</h4>
+                            <p>Crie uma planilha ou use nosso sistema:</p>
+                            <table class="table table-sm mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Link</th>
+                                        <th>Headline</th>
+                                        <th>Dias</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>[link]</td>
+                                        <td>[headline]</td>
+                                        <td>[dias]</td>
+                                        <td>🏆 WINNER</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-center mt-3">
+                                <strong>30 min manhã + 30 min noite = BIBLIOTECA IMPRESSIONANTE!</strong> 📚
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#next" class="cta-button">
+                        📖 CONTINUAR LENDO
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section class="chapter-section" id="next">
+            <div class="chapter-header">
+                <div class="chapter-number">06</div>
+                <h2 class="chapter-title">🧠 COMO ANALISAR UMA COPY (COMO PROFISSIONAL)</h2>
+                <p class="chapter-subtitle">Os 5 elementos essenciais que você precisa extrair...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Copiar não é só Ctrl+C, Ctrl+V. Você precisa ENTENDER! 🔍
+                </p>
+
+                <h3>🎯 OS 5 ELEMENTOS ESSENCIAIS:</h3>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-heading"></i>
+                            </div>
+                            <h5>1. HEADLINE 🎯</h5>
+                            <p>O gatilho principal. A primeira impressão. O motivo de clicar.</p>
+                            <div class="alert-box alert-info">
+                                <strong>Exemplo:</strong> "Método Comprovado Para Perder 10kg Em 30 Dias"<br>
+                                ✅ Número específico ✅ Tempo específico ✅ Prova social
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h5>2. PROMESSA ⭐</h5>
+                            <p>O que o cliente ganha. O benefício principal. A transformação.</p>
+                            <div class="alert-box alert-info">
+                                <strong>Exemplo:</strong> "Descubra como ativar seu metabolismo e queimar gordura 24h"<br>
+                                ✅ Mecanismo ✅ Benefício contínuo ✅ Remove dor
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart-broken"></i>
+                            </div>
+                            <h5>3. DOR 💔</h5>
+                            <p>O problema que o cliente tem. O que o mantém acordado à noite.</p>
+                            <div class="alert-box alert-info">
+                                <strong>Exemplo:</strong> "Cansada de passar fome e não ver resultado?"<br>
+                                ✅ Pains específicos ✅ Emoção forte ✅ Contexto real
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h5>4. DESEJO 🌟</h5>
+                            <p>O sonho do cliente. O estado desejado. A motivação profunda.</p>
+                            <div class="alert-box alert-info">
+                                <strong>Exemplo:</strong> "Imagina vestir aquele jeans que não entra?"<br>
+                                ✅ Visualização forte ✅ Prova social ✅ Emoção positiva
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-box mt-3">
+                    <h5>5. GATILHOS MENTAIS ⚡</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="check-list">
+                                <li><i class="fas fa-fire check-icon"></i> <strong>ESCASSEZ:</strong> "Últimas 50 vagas"</li>
+                                <li><i class="fas fa-clock check-icon"></i> <strong>URGÊNCIA:</strong> "Oferta termina hoje"</li>
+                                <li><i class="fas fa-crown check-icon"></i> <strong>AUTORIDADE:</strong> "Criado por nutricionista"</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="check-list">
+                                <li><i class="fas fa-users check-icon"></i> <strong>PROVA SOCIAL:</strong> "10.000 alunos"</li>
+                                <li><i class="fas fa-gift check-icon"></i> <strong>RECIPROCIDADE:</strong> "Bônus especial agora"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-warning mt-4">
+                    <h4>🎯 EXERCÍCIO PRÁTICO:</h4>
+                    <p>Pegue um anúncio vencedor. Identifique esses 5 elementos. Tente reescrever mantendo a estrutura.</p>
+                    <p><strong>Se conseguir, você já entendeu 80% do segredo!</strong> 🏆</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">07</div>
+                <h2 class="chapter-title">🎨 O MÉTODO DE MODELAGEM PROFISSIONAL</h2>
+                <p class="chapter-subtitle">Como transformar o anúncio do outro em seu VENCEDOR...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Agora vem a parte mágica! 🪄✨
+                </p>
+
+                <h3>📋 PASSO 1: EXTRAÇÃO</h3>
+                <p>Pegue o anúncio original. Separe:</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-heading check-icon"></i> Headline</li>
+                    <li><i class="fas fa-star check-icon"></i> Promessa principal</li>
+                    <li><i class="fas fa-bolt check-icon"></i> Gatilhos usados</li>
+                    <li><i class="fas fa-project-diagram check-icon"></i> Estrutura da copy</li>
+                </ul>
+
+                <h3>🔄 PASSO 2: ADAPTAÇÃO</h3>
+                <div class="alert-box alert-danger">
+                    <h4>🚨 NÃO COPIE 100%! ADAPTE!</h4>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>❌ ORIGINAL:</h5>
+                            <p>"Transforme seu corpo em 30 dias"</p>
+                            <p>"Método para perder peso"</p>
+                            <p>"Garantia de 30 dias"</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>✅ ADAPTADO:</h5>
+                            <p>"Transforme seu corpo EM VERÃO ☀️"</p>
+                            <p>"Método para caber no vestido de formatura 👗"</p>
+                            <p>"Garantia + bônus especial 🎁"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🎭 PASSO 3: VARIAÇÃO</h3>
+                <p>Crie 3 versões:</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-check check-icon"></i> <strong>Versão A:</strong> Mantém estrutura, muda palavras</li>
+                    <li><i class="fas fa-check check-icon"></i> <strong>Versão B:</strong> Inverte a ordem</li>
+                    <li><i class="fas fa-check check-icon"></i> <strong>Versão C:</strong> Foco em outro benefício</li>
+                </ul>
+
+                <div class="alert-box alert-success">
+                    <h4>🎯 EXEMPLO REAL:</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>ANÚNCIO ORIGINAL (Saúde):</strong></p>
+                            <p>"Descubra o método que vai fazer você perder 10kg em 30 dias sem passar fome. Mais de 5.000 mulheres já transformaram o corpo com este protocolo."</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>SEU ANÚNCIO (Beleza):</strong></p>
+                            <p>"Revele o segredo para pele perfeita em 4 semanas sem procedimentos caros. Celebridades já usam esta técnica."</p>
+                        </div>
+                    </div>
+                    <p class="mb-0"><strong>Percebeu? Estrutura idêntica, apenas mudou o nicho! 💡</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">08</div>
+                <h2 class="chapter-title">🤖 USANDO IA COMO ACELERADOR</h2>
+                <p class="chapter-subtitle">10x seu processo com inteligência artificial...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    IA não vai substituir seu cérebro. Mas vai acelerar seu processo 10x! 🚀
+                </p>
+
+                <h3>💬 COMO USAR CHATGPT PARA COPIES:</h3>
+
+                <div class="feature-box">
+                    <h5>🎯 PROMPT 1 - ANÁLISE:</h5>
+                    <code class="d-block bg-light p-3 rounded">
+                        Analise esta copy e extraia: headline, promessa, dor, desejo, gatilhos:<br>
+                        "[coloque a copy aqui]"
+                    </code>
+                </div>
+
+                <div class="feature-box">
+                    <h5>🎯 PROMPT 2 - VARIAÇÃO:</h5>
+                    <code class="d-block bg-light p-3 rounded">
+                        Crie 3 variações desta headline para o nicho de [seu nicho]:<br>
+                        "[headline original]"
+                    </code>
+                </div>
+
+                <div class="feature-box">
+                    <h5>🎯 PROMPT 3 - OTIMIZAÇÃO:</h5>
+                    <code class="d-block bg-light p-3 rounded">
+                        Melhore esta copy adicionando mais urgência e prova social:<br>
+                        "[sua copy]"
+                    </code>
+                </div>
+
+                <h4>⚠️ CUIDADOS COM IA:</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-success">✅ FAÇA ISSO:</h5>
+                        <ul class="check-list">
+                            <li><i class="fas fa-check check-icon"></i> Use como assistente</li>
+                            <li><i class="fas fa-check check-icon"></i> Sempre revise o resultado</li>
+                            <li><i class="fas fa-check check-icon"></i> Mantenha sua voz</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-danger">❌ NÃO FAÇA ISSO:</h5>
+                        <ul class="check-list">
+                            <li><i class="fas fa-times x-icon"></i> Não copie 100%</li>
+                            <li><i class="fas fa-times x-icon"></i> Não confie cegamente</li>
+                            <li><i class="fas fa-times x-icon"></i> Não perca o toque humano</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <h4>🧠 LEMBRE-SE:</h4>
+                    <p>IA é ferramenta, não solução. Seu cérebro ainda é o principal ativo! 🧠✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">09</div>
+                <h2 class="chapter-title">💰 COMO TRANSFORMAR ISSO EM DINHEIRO REAL</h2>
+                <p class="chapter-subtitle">Do método ao dinheiro na sua conta...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Ok, já colei anúncios. Já analisei. Já criei minhas versões.
+                </p>
+                
+                <div class="alert-box alert-success">
+                    <h4>💸 E AGORA? COMO GANHAR DINHEIRO?</h4>
+                </div>
+
+                <h3>🎯 PASSO 1: ESCOLHA DO PRODUTO</h3>
+                <p>Não crie nada ainda. Procure produtos de afiliados:</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-check check-icon"></i> Comissões acima de R$50 💵</li>
+                    <li><i class="fas fa-check check-icon"></i> Boa taxa de conversão 📈</li>
+                    <li><i class="fas fa-check check-icon"></i> Ticket médio interessante 💎</li>
+                    <li><i class="fas fa-check check-icon"></i> Afiliado autorizado ✅</li>
+                </ul>
+
+                <h3>🧪 PASSO 2: TESTE COM R$20-50</h3>
+                <div class="feature-box">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p><strong>Configuração:</strong></p>
+                            <ul class="check-list">
+                                <li><i class="fas fa-chart-line check-icon"></i> Orçamento: R$20 por dia</li>
+                                <li><i class="fas fa-calendar check-icon"></i> Duração: 3 dias</li>
+                                <li><i class="fas fa-eye check-icon"></i> Monitore: CTR, CPC, CPA, ROAS</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="progress-container">
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 60%">R$20/DIA</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📊 PASSO 3: ANÁLISE DOS RESULTADOS</h3>
+                <div class="alert-box alert-info">
+                    <h4>🎯 REGRA DE OURO:</h4>
+                    <p><strong>CPA ≤ 50% do valor da comissão = BOM ✅</strong></p>
+                    <p><strong>CPA ≤ 30% da comissão = EXCELENTE 🏆</strong></p>
+                    <p><strong>CPA > 70% da comissão = DESCARTE ❌</strong></p>
+                </div>
+
+                <div class="example-box">
+                    <h5>📝 EXEMPLO PRÁTICO:</h5>
+                    <div class="row">
+                        <div class="col-md-3 text-center">
+                            <div class="stat-number">R$197</div>
+                            <div class="stat-label">Produto</div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="stat-number">R$100</div>
+                            <div class="stat-label">Comissão</div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="stat-number">R$50</div>
+                            <div class="stat-label">CPA Máximo</div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="stat-number">R$50</div>
+                            <div class="stat-label">Lucro/Venda</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🚀 PASSO 4: ESCALA</h3>
+                <p>Se o CPA for bom:</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-arrow-up check-icon"></i> Aumente o orçamento gradativamente</li>
+                    <li><i class="fas fa-clone check-icon"></i> Crie variações do anúncio vencedor</li>
+                    <li><i class="fas fa-users check-icon"></i> Teste outros públicos</li>
+                    <li><i class="fas fa-copy check-icon"></i> Crie lookalikes</li>
+                </ul>
+
+                <blockquote class="quote-box">
+                    <strong>Regra de ouro:</strong> Nunca escale um anúncio que não deu lucro nos primeiros 3 dias!
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Chapter 9 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">10</div>
+                <h2 class="chapter-title">🧠 MENTALIDADE DE QUEM REALMENTE LUCRA</h2>
+                <p class="chapter-subtitle">O que separa R$1.000 de R$50.000 por mês...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    O que separa quem ganha R$1.000/mês de R$50.000/mês?
+                </p>
+
+                <div class="alert-box alert-danger">
+                    <h4>🎯 NÃO É TÉCNICA. É MENTALIDADE!</h4>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5 class="text-danger">❌ ERRADO:</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-times x-icon"></i> "Vou criar o anúncio perfeito"</li>
+                                <li><i class="fas fa-times x-icon"></i> "Vou esperar a inspiração"</li>
+                                <li><i class="fas fa-times x-icon"></i> "Acho que vai funcionar"</li>
+                                <li><i class="fas fa-times x-icon"></i> "Não vou testar pois pode falhar"</li>
+                                <li><i class="fas fa-times x-icon"></i> "Vou inventar algo novo"</li>
+                                <li><i class="fas fa-times x-icon"></i> "Quero ganhar R$10.000 em um dia"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5 class="text-success">✅ CERTO:</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check check-icon"></i> "Vou lançar 10 anúncios hoje"</li>
+                                <li><i class="fas fa-check check-icon"></i> "Vou trabalhar mesmo sem vontade"</li>
+                                <li><i class="fas fa-check check-icon"></i> "CTR de 3% vou escalar"</li>
+                                <li><i class="fas fa-check check-icon"></i> "Vou testar com R$20 para ver"</li>
+                                <li><i class="fas fa-check check-icon"></i> "Vou copiar o que funciona"</li>
+                                <li><i class="fas fa-check check-icon"></i> "Sistema que gera R$10.000/mês"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">🎯</div>
+                        <div class="stat-label">CONSISTÊNCIA > PERFEIÇÃO</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">📊</div>
+                        <div class="stat-label">DADOS > OPINIÃO</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">⚡</div>
+                        <div class="stat-label">FALHA RÁPIDA > MEDO DE ERRAR</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">🔄</div>
+                        <div class="stat-label">MODELO > CRIAÇÃO</div>
+                    </div>
+                </div>
+
+                <blockquote class="quote-box">
+                    O dinheiro está na consistência diária. Não no grande feito esporádico!
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Chapter 10 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">11</div>
+                <h2 class="chapter-title">🎯 O PLANO DE AÇÃO PARA HOJE</h2>
+                <p class="chapter-subtitle">Chega de teoria. Hora de agir!</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    HOJE você vai transformar conhecimento em resultado! 🚀
+                </p>
+
+                <div class="alert-box alert-success">
+                    <h4>📋 CHECKLIST DIÁRIO - FAÇA ISSO HOJE:</h4>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <h5>🌅 MANHÃ (30 min)</h5>
+                            <ul class="check-list text-start">
+                                <li><i class="fas fa-check check-icon"></i> Abrir Facebook Ads Library</li>
+                                <li><i class="fas fa-check check-icon"></i> Procurar 5 anúncios do nicho</li>
+                                <li><i class="fas fa-check check-icon"></i> Copiar headlines e copies</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                            <h5>🌞 TARDE (30 min)</h5>
+                            <ul class="check-list text-start">
+                                <li><i class="fas fa-check check-icon"></i> Analisar os 5 anúncios</li>
+                                <li><i class="fas fa-check check-icon"></i> Identificar os 5 elementos</li>
+                                <li><i class="fas fa-check check-icon"></i> Criar planilha de controle</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <h5>🌙 NOITE (30 min)</h5>
+                            <ul class="check-list text-start">
+                                <li><i class="fas fa-check check-icon"></i> Adaptar 1 anúncio para seu produto</li>
+                                <li><i class="fas fa-check check-icon"></i> Criar 3 variações</li>
+                                <li><i class="fas fa-check check-icon"></i> Preparar para testar amanhã</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <h4>⏰ RESULTADO EM 30 DIAS:</h4>
+                    <p>Faça isso por 30 dias e <strong>EU GARANTO: sua vida vai mudar!</strong> 🏆</p>
+                    <p>Em 30 dias, você terá mais modelos que 99% dos afiliados! 📚</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <div class="animate-pulse">
+                        <a href="#final" class="cta-button cta-button-large">
+                            🎯 QUERO TRANSFORMAR MINHA VIDA AGORA!
+                        </a>
+                    </div>
+                    <p class="mt-3">
+                        <small>Clique acima e comece sua jornada hoje mesmo! 🚀</small>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 11 -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">12</div>
+                <h2 class="chapter-title">⚡ A DECISÃO QUE MUDA TUDO</h2>
+                <p class="chapter-subtitle">Escolha 1 ou escolha 2...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Agora você tem duas escolhas que definem seu futuro... 🤔
+                </p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-box border-danger">
+                            <h5 class="text-danger">❌ ESCOLHA 1 - CONTINUAR IGUAL:</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-times x-icon"></i> Fechar este ebook</li>
+                                <li><i class="fas fa-times x-icon"></i> Continuar tentando adivinhar</li>
+                                <li><i class="fas fa-times x-icon"></i> Gastar dinheiro em testes cegos</li>
+                                <li><i class="fas fa-times x-icon"></i> Ficar no mesmo lugar por 6 meses</li>
+                                <li><i class="fas fa-times x-icon"></i> Ver outros ganharem dinheiro</li>
+                                <li><i class="fas fa-times x-icon"></i> Arrepender-se depois</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-danger p-2">😢 FRACASSO CERTO</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box border-success">
+                            <h5 class="text-success">✅ ESCOLHA 2 - TRANSFORMAR AGORA:</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check check-icon"></i> Aplicar o método hoje</li>
+                                <li><i class="fas fa-check check-icon"></i> Começar a espionar vencedores</li>
+                                <li><i class="fas fa-check check-icon"></i> Construir sistema de modelagem</li>
+                                <li><i class="fas fa-check check-icon"></i> Estar faturando em 30 dias</li>
+                                <li><i class="fas fa-check check-icon"></i> Ser você o ganhador</li>
+                                <li><i class="fas fa-check check-icon"></i> Comemorar seu sucesso</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-success p-2">🏆 SUCESSO CERTO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <blockquote class="quote-box">
+                    <h4>🎯 O sucesso não espera por ninguém!</h4>
+                    <p>Os afiliados que estão ganhando dinheiro agora não são mais talentosos. Eles só agiram antes. A hora é AGORA! ⏰</p>
+                </blockquote>
+
+                <div class="text-center" id="final">
+                    <div class="animate-bounce">
+                        <a href="#" class="cta-button cta-button-large">
+                            🚀 QUERO A ESCOLHA 2 - VOU TRANSFORMAR MINHA VIDA!
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Section -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">13</div>
+                <h2 class="chapter-title">🚀 PRÓXIMOS PASSOS</h2>
+                <p class="chapter-subtitle">Informação é boa, execução é tudo...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Você aprendeu o método. Agora precisa das ferramentas! 🔧
+                </p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>🛠️ OPÇÃO 1: FAÇA NA MÃO</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check check-icon"></i> Planilha Google Sheets</li>
+                                <li><i class="fas fa-check check-icon"></i> Análise manual</li>
+                                <li><i class="fas fa-check check-icon"></i> Testes demorados</li>
+                                <li><i class="fas fa-check check-icon"></i> Resultado em 6+ meses</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-secondary">😓 DIFÍCIL E DEMORADO</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>⚡ OPÇÃO 2: ADSPY PRO RAIZ</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check check-icon"></i> Sistema automatizado</li>
+                                <li><i class="fas fa-check check-icon"></i> Análise com 1 clique</li>
+                                <li><i class="fas fa-check check-icon"></i> Modelagem instantânea</li>
+                                <li><i class="fas fa-check check-icon"></i> Resultado em 30 dias</li>
+                            </ul>
+                            <div class="text-center mt-3">
+                                <span class="badge bg-success">😎 FÁCIL E RÁPIDO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <h4>💡 LEMBRE-SE:</h4>
+                    <p>O dinheiro está na execução. Não na informação. Você tem a informação. Agora execute! 🎯</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#" class="cta-button cta-button-large">
+                        🎯 QUERO ADSPY PRO RAIZ - TRANSFORMAR AGORA!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">14</div>
+                <h2 class="chapter-title">📞 CONTATO E SUPORTE</h2>
+                <p class="chapter-subtitle">Não está sozinho nessa jornada...</p>
+            </div>
+            <div class="chapter-content">
+                <p class="lead-text">
+                    Se aplicar o método e tiver resultados, quero saber! 🏆
+                </p>
+
+                <div class="alert-box alert-success">
+                    <h4>🎉 CASOS DE SUCESSO:</h4>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check check-icon"></i> Me envie seu caso de sucesso</li>
+                        <li><i class="fas fa-check check-icon"></i> Vou destacar na nossa comunidade</li>
+                        <li><i class="fas fa-check check-icon"></i> E te ajudar a escalar ainda mais</li>
+                    </ul>
+                </div>
+
+                <div class="alert-box alert-info">
+                    <h4>❓ DÚVIDAS?</h4>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check check-icon"></i> Estamos no Telegram [EM BREVE]</li>
+                        <li><i class="fas fa-check check-icon"></i> Grupo VIP [EM BREVE]</li>
+                        <li><i class="fas fa-check check-icon"></i> Suporte individual [EM BREVE]</li>
+                    </ul>
+                </div>
+
+                <blockquote class="quote-box">
+                    <h4>❤️ ESTOU AQUI PARA TE AJUDAR!</h4>
+                    <p>Seu sucesso é meu sucesso! Vamos juntos nessa jornada! 🚀</p>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Final Quotes -->
+        <section class="chapter-section">
+            <div class="chapter-header">
+                <div class="chapter-number">15</div>
+                <h2 class="chapter-title">🔥 FRASES FINAIS</h2>
+                <p class="chapter-subtitle">Leve estas palavras com você...</p>
+            </div>
+            <div class="chapter-content">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>💎 MÁXIMAS DE OURO:</h5>
+                            <ul class="check-list">
+                                <li><i class="fas fa-gem check-icon"></i> "Não tente reinventar a roda. Copie a roda que já está girando."</li>
+                                <li><i class="fas fa-gem check-icon"></i> "O sucesso é a soma de pequenos esforços repetidos diariamente."</li>
+                                <li><i class="fas fa-gem check-icon"></i> "Seu maior concorrente é a procrastinação."</li>
+                                <li><i class="fas fa-gem check-icon"></i> "Modelar não é cópia. É inteligência aplicada."</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-box">
+                            <h5>🎯 SEU MANTRA DIÁRIO:</h5>
+                            <div class="text-center">
+                                <h3 class="gradient-text">HOJE VOU ESPIONAR</h3>
+                                <h3 class="gradient-text">HOJE VOU MODELAR</h3>
+                                <h3 class="gradient-text">HOJE VOU TESTAR</h3>
+                                <h3 class="gradient-text">HOJE VOU GANHAR!</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <h2 class="gradient-text">🏆 CONCLUSÃO FINAL</h2>
+                    <p class="lead-text mt-3">
+                        Este ebook não é apenas informação. É um mapa. Um guia passo a passo. Uma receita testada.
+                    </p>
+                    <p class="lead-text">
+                        Se você aplicar o que ensinei aqui, <strong>sua vida financeira vai mudar.</strong>
+                    </p>
+                    <p class="lead-text">
+                        Não porque é mágica. Mas porque é método.
+                    </p>
+                    <p class="lead-text">
+                        E método + consistência = resultado! 🎯
+                    </p>
+                    
+                    <div class="mt-4">
+                        <h3 class="gradient-text">A DECISÃO É SUA:</h3>
+                        <p class="lead-text">
+                            Continue tentando adivinhar...<br>
+                            Ou comece a copiar e modelar o que funciona REALMENTE! 🚀
+                        </p>
+                    </div>
+
+                    <div class="animate-pulse mt-5">
+                        <a href="#" class="cta-button cta-button-large">
+                            🎯 ESTOU PRONTO! VOU TRANSFORMAR MINHA VIDA AGORA!
+                        </a>
+                    </div>
+
+                    <p class="mt-4">
+                        <small>🏆 Estou torcendo pelo seu sucesso! Agora vá e conquiste!</small>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer CTA -->
+    <footer class="footer-cta">
+        <div class="container">
+            <h2 class="display-4 mb-4">🚀 TRANSFORME AGORA!</h2>
+            <p class="lead mb-4">
+                Você aprendeu o método. Agora precisa executar. <br>
+                Não espere o amanhã. O amanhã dos lucradores começa HOJE!
+            </p>
+            <a href="#" class="cta-button cta-button-large animate-pulse">
+                🎯 QUERO COMEÇAR MINHA JORNADA AGORA MESMO!
+            </a>
+            <p class="mt-4 mb-0">
+                <small>Última chance: 👉 Essa não é só uma oportunidade — é a chance de transformar a história da sua família! ⏰</small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.chapter-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Add reading progress indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            if (!document.getElementById('progress-bar')) {
+                const progressBar = document.createElement('div');
+                progressBar.id = 'progress-bar';
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 4px;
+                    background: linear-gradient(90deg, #FF6B6B, #4ECDC4);
+                    z-index: 9999;
+                    transition: width 0.3s ease;
+                `;
+                document.body.appendChild(progressBar);
+            }
+            
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Add interactive elements
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.3);
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
